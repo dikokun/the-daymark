@@ -72,6 +72,81 @@ REGION_TICK = {"ASIA": COBALT, "EUROPE": (30, 110, 60), "MIDDLE EAST": (178, 84,
                "AMERICAS": (110, 52, 160), "OCEANIA": TEAL, "AFRICA": GOLD, "GLOBAL": GREY}
 CHIP_COL = {"CONFIRMED": (30, 110, 60), "REPORTED": COBALT, "OFFICIAL": (90, 60, 150), "CLAIM": RED}
 
+def flag(img, x, y, code, w=26, h=17):
+    """Simplified national flag plate, drawn with flat shapes at plate size."""
+    f = Image.new("RGB", (w, h), PAPER)
+    fd = ImageDraw.Draw(f)
+    def H(stripes):
+        yy = 0.0
+        for i, (col, fr) in enumerate(stripes):
+            y2 = h if i == len(stripes) - 1 else yy + fr * h
+            fd.rectangle([0, int(yy), w, int(y2)], fill=col)
+            yy = y2
+    def disc(cx, cy, r, col):
+        fd.ellipse([cx - r, cy - r, cx + r, cy + r], fill=col)
+    if code == "ES": H([((170, 21, 27), .25), ((241, 191, 0), .5), ((170, 21, 27), .25)])
+    elif code == "RU": H([((255, 255, 255), 1/3), ((0, 57, 166), 1/3), ((213, 0, 50), 1/3)])
+    elif code == "JO":
+        H([((0, 0, 0), 1/3), ((255, 255, 255), 1/3), ((0, 122, 61), 1/3)])
+        fd.polygon([(0, 0), (10, h / 2), (0, h)], fill=(206, 17, 38))
+    elif code == "IQ": H([((206, 17, 38), 1/3), ((255, 255, 255), 1/3), ((0, 0, 0), 1/3)])
+    elif code == "CO": H([((252, 209, 22), .5), ((0, 56, 147), .25), ((206, 17, 38), .25)])
+    elif code == "SB":
+        fd.rectangle([0, 0, w, h], fill=(0, 91, 172))
+        fd.polygon([(0, h), (w, 0), (w, h)], fill=(0, 122, 61))
+        fd.polygon([(0, h), (w, 0), (w, 5), (5, h)], fill=(249, 214, 0))
+    elif code == "GB":
+        fd.rectangle([0, 0, w, h], fill=(1, 33, 105))
+        fd.rectangle([w/2 - 4, 0, w/2 + 4, h], fill=(255, 255, 255))
+        fd.rectangle([0, h/2 - 4, w, h/2 + 4], fill=(255, 255, 255))
+        fd.rectangle([w/2 - 2, 0, w/2 + 2, h], fill=(200, 16, 46))
+        fd.rectangle([0, h/2 - 2, w, h/2 + 2], fill=(200, 16, 46))
+    elif code == "BD":
+        fd.rectangle([0, 0, w, h], fill=(0, 106, 78))
+        disc(w/2 - 1, h/2, 5, (244, 42, 65))
+    elif code == "KR":
+        fd.rectangle([0, 0, w, h], fill=(255, 255, 255))
+        fd.pieslice([w/2 - 4, h/2 - 4, w/2 + 4, h/2 + 4], 0, 180, fill=(0, 71, 160))
+        fd.pieslice([w/2 - 4, h/2 - 4, w/2 + 4, h/2 + 4], 180, 360, fill=(205, 46, 58))
+    elif code == "ID": H([((206, 17, 38), .5), ((255, 255, 255), .5)])
+    elif code == "IN":
+        H([((247, 147, 29), 1/3), ((255, 255, 255), 1/3), ((4, 106, 56), 1/3)])
+        disc(w/2, h/2, 2, (6, 3, 141))
+    elif code == "AU":
+        fd.rectangle([0, 0, w, h], fill=(0, 43, 127))
+        fd.rectangle([0, 0, 12, 8], fill=(1, 33, 105))
+        fd.rectangle([5, 0, 7, 8], fill=(255, 255, 255)); fd.rectangle([0, 3, 12, 5], fill=(255, 255, 255))
+        fd.rectangle([5, 0, 6, 8], fill=(200, 16, 46)); fd.rectangle([0, 3, 12, 4], fill=(200, 16, 46))
+        for sx, sy in [(19, 4), (22, 9), (18, 13), (7, 12)]:
+            disc(sx, sy, 1, (255, 255, 255))
+    elif code == "ZA":
+        H([((222, 56, 49), 1/3), ((255, 255, 255), 1/3), ((0, 20, 137), 1/3)])
+        fd.polygon([(0, 0), (11, h/2), (0, h)], fill=(0, 119, 73))
+        fd.rectangle([0, h/2 - 2, 14, h/2 + 2], fill=(0, 119, 73))
+    elif code == "BG": H([((255, 255, 255), 1/3), ((0, 150, 110), 1/3), ((214, 38, 18), 1/3)])
+    elif code == "CN":
+        fd.rectangle([0, 0, w, h], fill=(238, 28, 37))
+        disc(5, 4, 2, (255, 255, 0))
+        for sx, sy in [(10, 2), (11, 5), (10, 8)]:
+            disc(sx, sy, 1, (255, 255, 0))
+    elif code == "SA":
+        fd.rectangle([0, 0, w, h], fill=(0, 84, 48))
+        fd.rectangle([4, 6, w - 4, 8], fill=(255, 255, 255))
+        fd.rectangle([6, 11, w - 6, 12], fill=(255, 255, 255))
+    elif code == "US":
+        for i in range(7):
+            fd.rectangle([0, i * h / 7, w, (i + 1) * h / 7], fill=(179, 34, 52) if i % 2 == 0 else (255, 255, 255))
+        fd.rectangle([0, 0, 12, h * 4 / 7], fill=(10, 49, 97))
+        for sx, sy in [(3, 2), (8, 2), (3, 6), (8, 6)]:
+            disc(sx, sy, 1, (255, 255, 255))
+    else:  # GL — globe mark for the global item
+        fd.ellipse([4, 1, w - 4, h - 1], outline=COBALT, width=1)
+        fd.ellipse([w/2 - 4, 1, w/2 + 4, h - 1], outline=COBALT, width=1)
+        fd.line([4, h/2, w - 4, h/2], fill=COBALT)
+    img.paste(f, (x, y))
+    fd2 = ImageDraw.Draw(img)
+    fd2.rectangle([x, y, x + w - 1, y + h - 1], outline=(130, 126, 116))
+
 def cover(img, w, h, focal=(0.5, 0.5)):
     """Resize + crop img to fill w x h around the focal point."""
     sw, sh = img.size
@@ -178,28 +253,28 @@ def build():
     d.text((MARGIN + 56, y), "THE DAYMARK", font=serif(54), fill=INK)
     d.text((MARGIN + 58, y + 58), "ONE DAY · ONE FRAME · EVERY STORY DATED AND SOURCED", font=arch(13, 800), fill=COBALT)
     slab_x = W - MARGIN - 296
-    d.rectangle([slab_x, y, W - MARGIN, y + 74], fill=INK)
+    d.rectangle([slab_x, y, W - MARGIN, y + 73], fill=INK)
     d.text((slab_x + 16, y + 6), "WEDNESDAY", font=arch(17, 900), fill=(255, 255, 255))
     d.text((slab_x + 16, y + 26), "25 NOV 2026", font=arch(36, 900), fill=(255, 255, 255))
-    y += 76
+    y += 73
     d.rectangle([MARGIN, y, W - MARGIN, y + 3], fill=COBALT)
     d.rectangle([MARGIN, y + 4, W - MARGIN, y + 5], fill=GOLD)
-    y += 9
+    y += 7
     # ---- red deck naming the three leads
     d.rectangle([MARGIN, y, W - MARGIN, y + 30], fill=RED)
     deck = "SHENZHOU-24 DOCKS AT TIANGONG  ·  TARIFFS ON 14 PARTNERS  ·  FIVE UKRAINIAN REGIONS DARK"
     d.text((MARGIN + 12, y + 6), deck, font=arch(16, 900), fill=WHITE)
-    y += 34
+    y += 32
     # ---- counts + HOW SURE legend
     d.text((MARGIN, y), REGION_COUNTS, font=arch(15, 900), fill=INK)
-    y += 20
+    y += 19
     lx = MARGIN
     d.text((lx, y + 2), "HOW SURE:", font=arch(13, 900), fill=INK); lx += tw(d, "HOW SURE:", arch(13, 900)) + 8
     for label, col, note in [("CONFIRMED", (30, 110, 60), "wire-verified"), ("OFFICIAL", (90, 60, 150), "statement"),
                              ("REPORTED", COBALT, "attributed"), ("CLAIM", RED, "contested, not verified")]:
         lx += chip(d, lx, y, label, col) + 6
         d.text((lx, y + 3), note, font=inter(12, 400), fill=GREY); lx += tw(d, note, inter(12, 400)) + 14
-    y += 21
+    y += 19
     # ---- markets strip
     d.rectangle([MARGIN, y, W - MARGIN, y + 30], fill=(238, 233, 220))
     tx = MARGIN + 12
@@ -208,7 +283,7 @@ def build():
         col = RED if val.startswith("−") else (30, 110, 60)
         d.text((tx, y + 6), f"{name} ", font=arch(15, 800), fill=INK); tx += tw(d, f"{name} ", arch(15, 800))
         d.text((tx, y + 6), val, font=arch(15, 900), fill=col); tx += tw(d, val, arch(15, 900)) + 18
-    y += 32
+    y += 30
     # ---- heroes: A dominates left, B/C stacked right, all full-bleed art
     hh = 196
     hero_a(d, img, HEROES[0], MARGIN, y, 566, hh)
@@ -250,24 +325,24 @@ def build():
         cy = my + 18 + i * 14
         d.text((cx, cy), t, font=arch(11, 900), fill=GOLD)
         d.text((cx + 42, cy + 1), ev, font=inter(10, 600), fill=(226, 230, 238))
-    y += 162
+    y += 160
     # ---- mids: spot art + hairlines, one aligned figure column, chip per story
     d.text((MARGIN, y), "THE DAY IN FULL", font=arch(13, 900), fill=INK)
     d.line([MARGIN + 128, y + 7, W - MARGIN, y + 7], fill=INK, width=2)
-    y += 18
+    y += 16
     colw = (CW - 12) // 2
-    rowh = 42
+    rowh = 39
     for i, m in enumerate(MIDS):
         cx = MARGIN + (i % 2) * (colw + 12)
         cy = y + (i // 2) * rowh
-        d.rectangle([cx, cy + 1, cx + 4, cy + 35], fill=REGION_TICK[m["region"]])
+        d.rectangle([cx, cy + 1, cx + 4, cy + 32], fill=REGION_TICK[m["region"]])
         d.text((cx + 10, cy), f"{m['n']:02d}", font=arch(16, 900), fill=COBALT)
-        # spot illustration, contain-fit into a 58x36 plate
+        # spot illustration, contain-fit into a 58x33 plate
         spot = Image.open(os.path.join(BASE, f"art/spot-{m['n']:02d}.webp")).convert("RGB")
         sw, sh = spot.size
-        sc = min(58 / sw, 36 / sh)
+        sc = min(58 / sw, 33 / sh)
         spot = spot.resize((max(int(sw * sc + 0.5), 1), max(int(sh * sc + 0.5), 1)), Image.LANCZOS)
-        img.paste(spot, (cx + 44 + (58 - spot.size[0]) // 2, cy + 2 + (36 - spot.size[1]) // 2))
+        img.paste(spot, (cx + 44 + (58 - spot.size[0]) // 2, cy + 2 + (33 - spot.size[1]) // 2))
         hx = cx + 110
         figw = tw(d, m["fig"], serifb(21))
         right = cx + colw
@@ -275,9 +350,9 @@ def build():
         # certainty chip under the figure, right-aligned to the same edge
         cf = arch(9, 800)
         chw = tw(d, m["chip"], cf) + 12
-        d.rectangle([right - chw, cy + 22, right, cy + 36], fill=CHIP_COL.get(m["chip"], GREY))
-        d.rectangle([right - chw, cy + 22, right - chw + 3, cy + 36], fill=INK)
-        d.text((right - chw + 8, cy + 24), m["chip"], font=cf, fill=WHITE)
+        d.rectangle([right - chw, cy + 20, right, cy + 33], fill=CHIP_COL.get(m["chip"], GREY))
+        d.rectangle([right - chw, cy + 20, right - chw + 3, cy + 33], fill=INK)
+        d.text((right - chw + 8, cy + 22), m["chip"], font=cf, fill=WHITE)
         head_lines = wrap(d, m["head"], arch(14, 800), right - hx - figw - 12)
         if len(head_lines) > 2:
             raise SystemExit(f"mid {m['n']}: headline wraps to {len(head_lines)} lines — shorten it in slate.py")
@@ -286,7 +361,7 @@ def build():
             dl = wrap(d, m["deck"], inter(11, 400), right - hx - chw - 8)
             if len(dl) > 1:
                 raise SystemExit(f"mid {m['n']}: deck wraps to {len(dl)} lines — shorten it in slate.py")
-            if dl: d.text((hx, cy + 18), dl[0], font=inter(11, 400), fill=(70, 74, 82))
+            if dl: d.text((hx, cy + 17), dl[0], font=inter(11, 400), fill=(70, 74, 82))
         else:
             for j, ln in enumerate(head_lines[:2]):
                 d.text((hx, cy + j * 15), ln, font=arch(14, 800), fill=INK)
@@ -295,17 +370,19 @@ def build():
     # ---- ALSO: black header band, three columns
     d.rectangle([MARGIN, y, W - MARGIN, y + 20], fill=INK)
     d.text((MARGIN + 10, y + 3), "ALSO WEDNESDAY", font=arch(14, 900), fill=WHITE)
-    d.text((MARGIN + 168, y + 4), "— the rest of the day, one line each, color-coded by region", font=inter(11, 400), fill=(196, 205, 230))
-    y += 24
+    d.text((MARGIN + 168, y + 4), "— the rest of the day, one line each, flagged by country", font=inter(11, 400), fill=(196, 205, 230))
+    y += 23
     acolw = (CW - 24) // 3
-    for i, (n, region, text) in enumerate(ALSO):
+    for i, (n, region, code, text) in enumerate(ALSO):
         cx = MARGIN + (i % 3) * (acolw + 12)
-        cy = y + (i // 3) * 14
-        d.rectangle([cx, cy + 2, cx + 3, cy + 11], fill=REGION_TICK[region])
-        d.text((cx + 8, cy), f"{n:02d}", font=arch(13, 900), fill=COBALT)
-        for j, ln in enumerate(wrap(d, text, inter(10, 500), acolw - 40)[:2]):
-            d.text((cx + 38, cy + 1 + j * 12), ln, font=inter(10, 500), fill=(40, 44, 52))
-    y += 7 * 14 + 4
+        cy = y + (i // 3) * 19
+        flag(img, cx, cy, code)
+        d.text((cx + 31, cy + 2), f"{n:02d}", font=arch(13, 900), fill=COBALT)
+        lines = wrap(d, text, inter(10, 500), acolw - 64)
+        if len(lines) > 1:
+            raise SystemExit(f"also {n}: wraps to {len(lines)} lines — shorten it in slate.py")
+        d.text((cx + 62, cy + 3), lines[0], font=inter(10, 500), fill=(40, 44, 52))
+    y += 7 * 19 + 4
     # ---- DATE CHECK band with a red rail
     d.rectangle([MARGIN, y, W - MARGIN, y + 44], fill=(238, 233, 220), outline=INK, width=1)
     d.rectangle([MARGIN, y, MARGIN + 6, y + 44], fill=RED)
