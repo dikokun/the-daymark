@@ -77,9 +77,10 @@ ALSO = [
     (33, "MIDDLE EAST", "SA", "Houthis claim Ras Tanura attack; 4 drones downed"),
     (34, "AMERICAS", "US", "US Q3 growth revised up to 4.3% from 3.4%"),
     (35, "AMERICAS", "US", "US jobless claims fall 13,000 to 189,000"),
+    (36, "ASIA", "JP", "Japan services PPI +4.2% y/y in October (BOJ)"),
 ]
 
-REGION_COUNTS = "ASIA 8 · MIDDLE EAST 9 · EUROPE 7 · AMERICAS 5 · OCEANIA 3 · AFRICA 2 · GLOBAL 1 = 35 STORIES"
+REGION_COUNTS = "ASIA 9 · MIDDLE EAST 9 · EUROPE 7 · AMERICAS 5 · OCEANIA 3 · AFRICA 2 · GLOBAL 1 = 36 STORIES"
 
 TICKERS = [("KOSPI", "−5.3%"), ("TAIEX", "−5.1%"), ("NIKKEI", "−2.9%"),
            ("MSCI APAC", "−2.3%"), ("S&P FUT", "−2.1%"), ("CHINA TARIFF", "+20%")]
@@ -106,7 +107,7 @@ DATE_CHECK = [
     ("Madrid 5–1 PSV (UCL)", "TUE EVENING CET"),
 ]
 
-# pin positions (x, y) on the world map for all 35 stories
+# pin positions (x, y) on the world map for all 36 stories
 PINS = {1: (0.79, 0.36), 2: (0.13, 0.34), 3: (0.565, 0.12), 4: (0.63, 0.35),
         5: (0.65, 0.47), 6: (0.62, 0.55), 7: (0.815, 0.31), 8: (0.545, 0.40),
         9: (0.565, 0.58), 10: (0.52, 0.49), 11: (0.435, 0.115), 12: (0.16, 0.30),
@@ -115,4 +116,5 @@ PINS = {1: (0.79, 0.36), 2: (0.13, 0.34), 3: (0.565, 0.12), 4: (0.63, 0.35),
         20: (0.19, 0.54), 21: (0.905, 0.70), 22: (0.45, 0.07), 23: (0.72, 0.44),
         24: (0.835, 0.26), 25: (0.755, 0.68), 26: (0.685, 0.46), 27: (0.875, 0.88),
         28: (0.52, 0.80), 29: (0.50, 0.145), 30: (0.535, 0.19), 31: (0.775, 0.30),
-        32: (0.795, 0.41), 33: (0.635, 0.465), 34: (0.145, 0.25), 35: (0.175, 0.21)}
+        32: (0.795, 0.41), 33: (0.635, 0.465), 34: (0.145, 0.25), 35: (0.175, 0.21),
+        36: (0.825, 0.285)}
