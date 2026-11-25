@@ -29,7 +29,7 @@ WHITE = (255, 255, 255)
 BASE = os.path.dirname(os.path.abspath(__file__))
 FD = os.path.join(BASE, "fonts")
 ART = {"rocket": "art/hero-space.webp", "tariffs": "art/hero-port.webp", "blackout": "art/hero-blackout.webp"}
-FOCAL = {"rocket": (0.5, 0.42), "tariffs": (0.5, 0.45), "blackout": (0.44, 0.72)}
+FOCAL = {"rocket": (0.5, 0.42), "tariffs": (0.5, 0.45), "blackout": (0.40, 0.72)}
 
 _cache = {}
 def F(name, size):
@@ -199,7 +199,7 @@ def build():
         d.text((tx, y + 6), val, font=arch(15, 900), fill=col); tx += tw(d, val, arch(15, 900)) + 18
     y += 32
     # ---- heroes: A dominates left, B/C stacked right, all full-bleed art
-    hh = 258
+    hh = 214
     hero_a(d, img, HEROES[0], MARGIN, y, 566, hh)
     hero_bc(d, img, HEROES[1], MARGIN + 578, y, 398, (hh - 8) // 2)
     hero_bc(d, img, HEROES[2], MARGIN + 578, y + (hh - 8) // 2 + 8, 398, (hh - 8) // 2)
@@ -219,7 +219,7 @@ def build():
         if i:
             d.line([MARGIN + i * rw, tel_y + 8, MARGIN + i * rw, tel_y + 44], fill=(52, 58, 74), width=1)
     d.line([MARGIN + 10, tel_y + 52, W - MARGIN - 10, tel_y + 52], fill=(52, 58, 74), width=1)
-    map_w = 400
+    map_w = 416
     my = tel_y + 58
     for r in range(len(LAND)):
         line = LAND[r].ljust(50)
@@ -233,29 +233,42 @@ def build():
         d.text((px - tw(d, s, arch(7, 900)) / 2, py - 3), s, font=arch(7, 900), fill=INK)
     d.text((MARGIN + map_w + 16, my - 2), "WEDNESDAY IN UTC", font=arch(12, 900), fill=WHITE)
     for i, (t, ev) in enumerate(TIMELINE):
-        cx = MARGIN + map_w + 16 + (i % 2) * 282
+        cx = MARGIN + map_w + 16 + (i % 2) * 268
         cy = my + 16 + (i // 2) * 14
         d.text((cx, cy), t, font=arch(11, 900), fill=GOLD)
         d.text((cx + 42, cy + 1), ev, font=inter(10, 600), fill=(226, 230, 238))
     y += 126
-    # ---- mids: no boxes — hairlines, one aligned figure column
+    # ---- mids: spot art + hairlines, one aligned figure column, chip per story
     d.text((MARGIN, y), "THE DAY IN FULL", font=arch(13, 900), fill=INK)
     d.line([MARGIN + 128, y + 7, W - MARGIN, y + 7], fill=INK, width=2)
     y += 18
     colw = (CW - 12) // 2
-    rowh = 37
+    rowh = 44
     for i, m in enumerate(MIDS):
         cx = MARGIN + (i % 2) * (colw + 12)
         cy = y + (i // 2) * rowh
-        d.rectangle([cx, cy + 1, cx + 4, cy + 33], fill=REGION_TICK[m["region"]])
+        d.rectangle([cx, cy + 1, cx + 4, cy + 37], fill=REGION_TICK[m["region"]])
         d.text((cx + 10, cy), f"{m['n']:02d}", font=arch(16, 900), fill=COBALT)
-        hx = cx + 44
+        # spot illustration, contain-fit into a 58x38 plate
+        spot = Image.open(os.path.join(BASE, f"art/spot-{m['n']:02d}.webp")).convert("RGB")
+        sw, sh = spot.size
+        sc = min(58 / sw, 38 / sh)
+        spot = spot.resize((max(int(sw * sc + 0.5), 1), max(int(sh * sc + 0.5), 1)), Image.LANCZOS)
+        img.paste(spot, (cx + 44 + (58 - spot.size[0]) // 2, cy + 2 + (38 - spot.size[1]) // 2))
+        hx = cx + 110
         figw = tw(d, m["fig"], serifb(21))
-        d.text((hx + colw - 44 - figw, cy - 1), m["fig"], font=serifb(21), fill=REGION_TICK[m["region"]])
-        head_lines = wrap(d, m["head"], arch(14, 800), colw - 52 - figw - 12)
+        right = cx + colw
+        d.text((right - figw, cy - 1), m["fig"], font=serifb(21), fill=REGION_TICK[m["region"]])
+        # certainty chip under the figure, right-aligned to the same edge
+        cf = arch(9, 800)
+        chw = tw(d, m["chip"], cf) + 12
+        d.rectangle([right - chw, cy + 24, right, cy + 38], fill=CHIP_COL.get(m["chip"], GREY))
+        d.rectangle([right - chw, cy + 24, right - chw + 3, cy + 38], fill=INK)
+        d.text((right - chw + 8, cy + 26), m["chip"], font=cf, fill=WHITE)
+        head_lines = wrap(d, m["head"], arch(14, 800), right - hx - figw - 12)
         if len(head_lines) == 1:
             d.text((hx, cy + 1), head_lines[0], font=arch(14, 800), fill=INK)
-            dl = wrap(d, m["deck"], inter(11, 400), colw - 52)[:1]
+            dl = wrap(d, m["deck"], inter(11, 400), right - hx - chw - 8)[:1]
             if dl: d.text((hx, cy + 19), dl[0], font=inter(11, 400), fill=(70, 74, 82))
         else:
             for j, ln in enumerate(head_lines[:2]):
@@ -270,19 +283,19 @@ def build():
     acolw = (CW - 24) // 3
     for i, (n, region, text) in enumerate(ALSO):
         cx = MARGIN + (i % 3) * (acolw + 12)
-        cy = y + (i // 3) * 17
-        d.rectangle([cx, cy + 2, cx + 3, cy + 13], fill=REGION_TICK[region])
+        cy = y + (i // 3) * 15
+        d.rectangle([cx, cy + 2, cx + 3, cy + 12], fill=REGION_TICK[region])
         d.text((cx + 8, cy), f"{n:02d}", font=arch(13, 900), fill=COBALT)
         for j, ln in enumerate(wrap(d, text, inter(10, 500), acolw - 40)[:2]):
             d.text((cx + 38, cy + 1 + j * 12), ln, font=inter(10, 500), fill=(40, 44, 52))
-    y += 7 * 17 + 4
+    y += 7 * 15 + 4
     # ---- DATE CHECK band with a red rail
-    d.rectangle([MARGIN, y, W - MARGIN, y + 46], fill=(238, 233, 220), outline=INK, width=1)
-    d.rectangle([MARGIN, y, MARGIN + 6, y + 46], fill=RED)
-    d.text((MARGIN + 14, y + 5), "DATE CHECK — NOT WEDNESDAY, NOT PRINTED AS ITS NEWS:", font=arch(13, 900), fill=RED)
+    d.rectangle([MARGIN, y, W - MARGIN, y + 44], fill=(238, 233, 220), outline=INK, width=1)
+    d.rectangle([MARGIN, y, MARGIN + 6, y + 44], fill=RED)
+    d.text((MARGIN + 14, y + 4), "DATE CHECK — NOT WEDNESDAY, NOT PRINTED AS ITS NEWS:", font=arch(13, 900), fill=RED)
     items = "  ·  ".join(f"{s} ({dd})" for s, dd in DATE_CHECK)
     for j, ln in enumerate(wrap(d, items, inter(11, 500), CW - 28)[:2]):
-        d.text((MARGIN + 14, y + 21 + j * 14), ln, font=inter(11, 500), fill=(52, 56, 64))
+        d.text((MARGIN + 14, y + 19 + j * 13), ln, font=inter(11, 500), fill=(52, 56, 64))
     return img
 
 def main():
