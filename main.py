@@ -199,7 +199,7 @@ def build():
         d.text((tx, y + 6), val, font=arch(15, 900), fill=col); tx += tw(d, val, arch(15, 900)) + 18
     y += 32
     # ---- heroes: A dominates left, B/C stacked right, all full-bleed art
-    hh = 214
+    hh = 196
     hero_a(d, img, HEROES[0], MARGIN, y, 566, hh)
     hero_bc(d, img, HEROES[1], MARGIN + 578, y, 398, (hh - 8) // 2)
     hero_bc(d, img, HEROES[2], MARGIN + 578, y + (hh - 8) // 2 + 8, 398, (hh - 8) // 2)
@@ -209,7 +209,7 @@ def build():
     y += hh + 4
     # ---- telemetry: ONE black band — stats row, then map + timeline
     tel_y = y
-    d.rectangle([MARGIN, tel_y, W - MARGIN, tel_y + 122], fill=INK)
+    d.rectangle([MARGIN, tel_y, W - MARGIN, tel_y + 158], fill=INK)
     rw = CW // 6
     for i, (fig, cap) in enumerate(RAIL):
         rx = MARGIN + i * rw + 12
@@ -219,42 +219,44 @@ def build():
         if i:
             d.line([MARGIN + i * rw, tel_y + 8, MARGIN + i * rw, tel_y + 44], fill=(52, 58, 74), width=1)
     d.line([MARGIN + 10, tel_y + 52, W - MARGIN - 10, tel_y + 52], fill=(52, 58, 74), width=1)
-    map_w = 416
+    map_w = 590
     my = tel_y + 58
+    d.text((MARGIN + 10, my), "WHERE IT HAPPENED", font=arch(12, 900), fill=GOLD)
+    d.text((MARGIN + 178, my + 1), "— EVERY STORY PINNED", font=arch(10, 800), fill=(170, 180, 205))
     for r in range(len(LAND)):
         line = LAND[r].ljust(50)
         for c in range(50):
             if line[c] == "o":
-                d.ellipse([MARGIN + 10 + c * 7.6, my + r * 2.5, MARGIN + 13 + c * 7.6, my + 3 + r * 2.5], fill=(158, 172, 200))
+                d.ellipse([MARGIN + 10 + c * 11.6, my + 18 + r * 4.6, MARGIN + 13 + c * 11.6, my + 21 + r * 4.6], fill=(158, 172, 200))
     for n, (fx, fy) in PINS.items():
-        px, py = MARGIN + 10 + fx * (map_w - 20), my + 2 + fy * 52
-        d.ellipse([px - 5, py - 5, px + 5, py + 5], fill=GOLD)
+        px, py = MARGIN + 10 + fx * (map_w - 20), my + 18 + fy * 78
+        d.ellipse([px - 6, py - 6, px + 6, py + 6], fill=GOLD)
         s = str(n)
-        d.text((px - tw(d, s, arch(7, 900)) / 2, py - 3), s, font=arch(7, 900), fill=INK)
-    d.text((MARGIN + map_w + 16, my - 2), "WEDNESDAY IN UTC", font=arch(12, 900), fill=WHITE)
+        d.text((px - tw(d, s, arch(8, 900)) / 2, py - 4), s, font=arch(8, 900), fill=INK)
+    d.text((MARGIN + map_w + 16, my), "WEDNESDAY IN UTC", font=arch(12, 900), fill=WHITE)
     for i, (t, ev) in enumerate(TIMELINE):
-        cx = MARGIN + map_w + 16 + (i % 2) * 268
-        cy = my + 16 + (i // 2) * 14
+        cx = MARGIN + map_w + 16
+        cy = my + 18 + i * 14
         d.text((cx, cy), t, font=arch(11, 900), fill=GOLD)
         d.text((cx + 42, cy + 1), ev, font=inter(10, 600), fill=(226, 230, 238))
-    y += 126
+    y += 162
     # ---- mids: spot art + hairlines, one aligned figure column, chip per story
     d.text((MARGIN, y), "THE DAY IN FULL", font=arch(13, 900), fill=INK)
     d.line([MARGIN + 128, y + 7, W - MARGIN, y + 7], fill=INK, width=2)
     y += 18
     colw = (CW - 12) // 2
-    rowh = 44
+    rowh = 42
     for i, m in enumerate(MIDS):
         cx = MARGIN + (i % 2) * (colw + 12)
         cy = y + (i // 2) * rowh
-        d.rectangle([cx, cy + 1, cx + 4, cy + 37], fill=REGION_TICK[m["region"]])
+        d.rectangle([cx, cy + 1, cx + 4, cy + 35], fill=REGION_TICK[m["region"]])
         d.text((cx + 10, cy), f"{m['n']:02d}", font=arch(16, 900), fill=COBALT)
-        # spot illustration, contain-fit into a 58x38 plate
+        # spot illustration, contain-fit into a 58x36 plate
         spot = Image.open(os.path.join(BASE, f"art/spot-{m['n']:02d}.webp")).convert("RGB")
         sw, sh = spot.size
-        sc = min(58 / sw, 38 / sh)
+        sc = min(58 / sw, 36 / sh)
         spot = spot.resize((max(int(sw * sc + 0.5), 1), max(int(sh * sc + 0.5), 1)), Image.LANCZOS)
-        img.paste(spot, (cx + 44 + (58 - spot.size[0]) // 2, cy + 2 + (38 - spot.size[1]) // 2))
+        img.paste(spot, (cx + 44 + (58 - spot.size[0]) // 2, cy + 2 + (36 - spot.size[1]) // 2))
         hx = cx + 110
         figw = tw(d, m["fig"], serifb(21))
         right = cx + colw
@@ -262,14 +264,14 @@ def build():
         # certainty chip under the figure, right-aligned to the same edge
         cf = arch(9, 800)
         chw = tw(d, m["chip"], cf) + 12
-        d.rectangle([right - chw, cy + 24, right, cy + 38], fill=CHIP_COL.get(m["chip"], GREY))
-        d.rectangle([right - chw, cy + 24, right - chw + 3, cy + 38], fill=INK)
-        d.text((right - chw + 8, cy + 26), m["chip"], font=cf, fill=WHITE)
+        d.rectangle([right - chw, cy + 22, right, cy + 36], fill=CHIP_COL.get(m["chip"], GREY))
+        d.rectangle([right - chw, cy + 22, right - chw + 3, cy + 36], fill=INK)
+        d.text((right - chw + 8, cy + 24), m["chip"], font=cf, fill=WHITE)
         head_lines = wrap(d, m["head"], arch(14, 800), right - hx - figw - 12)
         if len(head_lines) == 1:
             d.text((hx, cy + 1), head_lines[0], font=arch(14, 800), fill=INK)
             dl = wrap(d, m["deck"], inter(11, 400), right - hx - chw - 8)[:1]
-            if dl: d.text((hx, cy + 19), dl[0], font=inter(11, 400), fill=(70, 74, 82))
+            if dl: d.text((hx, cy + 18), dl[0], font=inter(11, 400), fill=(70, 74, 82))
         else:
             for j, ln in enumerate(head_lines[:2]):
                 d.text((hx, cy + j * 15), ln, font=arch(14, 800), fill=INK)
@@ -283,12 +285,12 @@ def build():
     acolw = (CW - 24) // 3
     for i, (n, region, text) in enumerate(ALSO):
         cx = MARGIN + (i % 3) * (acolw + 12)
-        cy = y + (i // 3) * 15
-        d.rectangle([cx, cy + 2, cx + 3, cy + 12], fill=REGION_TICK[region])
+        cy = y + (i // 3) * 14
+        d.rectangle([cx, cy + 2, cx + 3, cy + 11], fill=REGION_TICK[region])
         d.text((cx + 8, cy), f"{n:02d}", font=arch(13, 900), fill=COBALT)
         for j, ln in enumerate(wrap(d, text, inter(10, 500), acolw - 40)[:2]):
             d.text((cx + 38, cy + 1 + j * 12), ln, font=inter(10, 500), fill=(40, 44, 52))
-    y += 7 * 15 + 4
+    y += 7 * 14 + 4
     # ---- DATE CHECK band with a red rail
     d.rectangle([MARGIN, y, W - MARGIN, y + 44], fill=(238, 233, 220), outline=INK, width=1)
     d.rectangle([MARGIN, y, MARGIN + 6, y + 44], fill=RED)
