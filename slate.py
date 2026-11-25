@@ -19,11 +19,11 @@ HEROES = [
 
 MIDS = [
     dict(n=4, region="MIDDLE EAST", field="ENERGY", chip="CLAIM",
-         head="IRGC NAVY SAYS TWO TANKERS STRUCK NAVAL MINES AND BURNED AT HORMUZ",
-         deck="JMIC has not confirmed mines; it logs unknown projectiles instead.", fig="2 TANKERS"),
+         head="IRGC SAYS TWO TANKERS HIT MINES, BURNED AT HORMUZ",
+         deck="JMIC has not confirmed mines; logs unknown projectiles.", fig="2 TANKERS"),
     dict(n=5, region="MIDDLE EAST", field="ENERGY", chip="OFFICIAL",
          head="JMIC KEEPS HORMUZ THREAT AT SEVERE, MINES “NOT CONFIRMED”",
-         deck="Two fires from unknown projectiles logged; no mine strike confirmed.", fig="SEVERE"),
+         deck="Two fires from unknown projectiles; no mine confirmed.", fig="SEVERE"),
     dict(n=6, region="MIDDLE EAST", field="DIPLOMACY", chip="REPORTED",
          head="QATAR TABLES A 48-HOUR WINDOW TO REOPEN HORMUZ",
          deck="Offer lands as the threat holds at SEVERE; no public acceptance yet.", fig="48H"),
@@ -31,7 +31,7 @@ MIDS = [
          head="ASIA SELLS OFF, KOSPI DOWN 5.3% IN ITS WORST INTRADAY FALL",
          deck="Taipei −5.1%, Nikkei −2.9%, MSCI APAC −2.3% as the tariff plan circulates.", fig="-5.3%"),
     dict(n=8, region="MIDDLE EAST", field="CONFLICT", chip="REPORTED",
-         head="ISRAELI STRIKE KILLS HAMAS OFFICIAL ABUELOUF AND THREE OF HIS FAMILY",
+         head="ISRAELI STRIKE KILLS HAMAS'S ABUELOUF, THREE OF HIS FAMILY",
          deck="Wife and two children among the dead in Beach camp, per Palestinian accounts.", fig="4 DEAD"),
     dict(n=9, region="MIDDLE EAST", field="RED SEA", chip="REPORTED",
          head="HOUTHIS RENEW THEIR THREAT AGAINST JEDDAH",
@@ -49,10 +49,10 @@ MIDS = [
          head="AUSTRALIAN CPI AT 4.9% AS ELECTRICITY CLIMBS 25.2%",
          deck="Power alone rose a quarter year on year, the ABS reports.", fig="+4.9%"),
     dict(n=14, region="EUROPE", field="DIPLOMACY", chip="REPORTED",
-         head="EU–WESTERN BALKANS SUMMIT OPENS WITH SERBIA ABSENT",
+         head="WESTERN BALKANS SUMMIT OPENS, SERBIA ABSENT",
          deck="Belgrade stays away; enlargement tops the agenda.", fig="SERBIA OUT"),
     dict(n=15, region="AFRICA", field="CRIME", chip="OFFICIAL",
-         head="NIGERIA SEIZES 1.5 TONNES OF METH WORTH $227M, DETAINS FIVE MEXICANS",
+         head="NIGERIA SEIZES 1.5 TONNES OF METH, DETAINS FIVE MEXICANS",
          deck="Five Mexican nationals arrested over the Wednesday haul.", fig="$227M"),
 ]
 
@@ -85,10 +85,10 @@ TICKERS = [("KOSPI", "−5.3%"), ("TAIEX", "−5.1%"), ("NIKKEI", "−2.9%"),
            ("MSCI APAC", "−2.3%"), ("S&P FUT", "−2.1%"), ("CHINA TARIFF", "+20%")]
 
 RAIL = [("+20%", "CHINA TARIFF, ON TOP OF ~25%"),
-        ("48h", "QATAR'S WINDOW TO REOPEN HORMUZ"),
+        ("48h", "QATAR WINDOW TO REOPEN HORMUZ"),
         ("17th", "ZAPORIZHZHIA OFF-GRID TIME IN 2026"),
         ("23/26", "STILL TRAPPED AT PONGKOR MINE"),
-        ("£2,166", "UK ENERGY CAP, ~20M HOMES"),
+        ("£2,166", "UK ENERGY CAP · 20M HOMES"),
         ("189k", "US JOBLESS CLAIMS, −13K")]
 
 TIMELINE = [("00:18", "SHENZHOU-24 LIFTS OFF, JIUQUAN"),

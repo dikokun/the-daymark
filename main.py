@@ -9,7 +9,7 @@ full-bleed with scrim text; stats rail + map + timeline merge into
 ONE black telemetry band; the mid list drops its boxes — hairline
 separators and one right-aligned figure column carry the rhythm."""
 import os
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageEnhance
 from slate import HEROES, MIDS, ALSO, REGION_COUNTS, TICKERS, RAIL, TIMELINE, DATE_CHECK, PINS
 
 W = 1024
@@ -107,13 +107,21 @@ def hero_a(d, img, hero, x, y, w, h):
     d.rectangle([x + 12, ty, x + 12 + bw_, ty + 20], fill=RED)
     d.text((x + 20, ty + 3), hero["banner"], font=bf, fill=WHITE)
     ty += 27
-    for ln in wrap(d, hero["head"], arch(23, 900), w - 24)[:3]:
+    head_lines = wrap(d, hero["head"], arch(23, 900), w - 24)
+    if len(head_lines) > 3:
+        raise SystemExit(f"hero {hero['n']}: headline wraps to {len(head_lines)} lines — shorten it in slate.py")
+    for ln in head_lines:
         d.text((x + 12, ty), ln, font=arch(23, 900), fill=WHITE); ty += 27
-    for ln in wrap(d, hero["deck"], inter(12, 400), w - 24)[:2]:
+    deck_lines = wrap(d, hero["deck"], inter(12, 400), w - 24)
+    if len(deck_lines) > 2:
+        raise SystemExit(f"hero {hero['n']}: deck wraps to {len(deck_lines)} lines — shorten it in slate.py")
+    for ln in deck_lines:
         d.text((x + 12, ty + 2), ln, font=inter(12, 400), fill=(214, 220, 232)); ty += 16
 
 def hero_bc(d, img, hero, x, y, w, h):
     art = Image.open(os.path.join(BASE, ART[hero["scene"]])).convert("RGB")
+    if hero["scene"] == "tariffs":
+        art = ImageEnhance.Brightness(art).enhance(0.76)
     img.paste(cover(art, w, h, FOCAL[hero["scene"]]), (x, y))
     d.rectangle([x, y, x + w, y + 20], fill=REGION_TICK[hero["region"]])
     d.text((x + 9, y + 2), f"{hero['n']:02d}", font=arch(15, 900), fill=WHITE)
@@ -123,14 +131,17 @@ def hero_bc(d, img, hero, x, y, w, h):
     d.rectangle([x + w - cw_ - 5, y + 1, x + w - 5, y + 19], fill=CHIP_COL.get(hero["chip"], GREY))
     d.rectangle([x + w - cw_ - 5, y + 1, x + w - cw_, y + 19], fill=INK)
     d.text((x + w - cw_ + 5, y + 3), hero["chip"], font=f, fill=WHITE)
-    scrim(img, x, y + h - 74, w, 74)
+    scrim(img, x, y + h - 74, w, 74, top_alpha=55)
     ty = y + h - 68
     bf = arch(11, 900)
     bw_ = tw(d, hero["banner"], bf) + 14
     d.rectangle([x + 10, ty, x + 10 + bw_, ty + 16], fill=INK)
     d.text((x + 17, ty + 2), hero["banner"], font=bf, fill=WHITE)
     ty += 21
-    for ln in wrap(d, hero["head"], arch(16, 900), w - 20)[:2]:
+    head_lines = wrap(d, hero["head"], arch(16, 900), w - 20)
+    if len(head_lines) > 2:
+        raise SystemExit(f"hero {hero['n']}: headline wraps to {len(head_lines)} lines — shorten it in slate.py")
+    for ln in head_lines:
         d.text((x + 10, ty), ln, font=arch(16, 900), fill=WHITE); ty += 19
 
 # coarse landmass grid for the dotted world map (50 x 18)
@@ -268,9 +279,13 @@ def build():
         d.rectangle([right - chw, cy + 22, right - chw + 3, cy + 36], fill=INK)
         d.text((right - chw + 8, cy + 24), m["chip"], font=cf, fill=WHITE)
         head_lines = wrap(d, m["head"], arch(14, 800), right - hx - figw - 12)
+        if len(head_lines) > 2:
+            raise SystemExit(f"mid {m['n']}: headline wraps to {len(head_lines)} lines — shorten it in slate.py")
         if len(head_lines) == 1:
             d.text((hx, cy + 1), head_lines[0], font=arch(14, 800), fill=INK)
-            dl = wrap(d, m["deck"], inter(11, 400), right - hx - chw - 8)[:1]
+            dl = wrap(d, m["deck"], inter(11, 400), right - hx - chw - 8)
+            if len(dl) > 1:
+                raise SystemExit(f"mid {m['n']}: deck wraps to {len(dl)} lines — shorten it in slate.py")
             if dl: d.text((hx, cy + 18), dl[0], font=inter(11, 400), fill=(70, 74, 82))
         else:
             for j, ln in enumerate(head_lines[:2]):
@@ -280,7 +295,7 @@ def build():
     # ---- ALSO: black header band, three columns
     d.rectangle([MARGIN, y, W - MARGIN, y + 20], fill=INK)
     d.text((MARGIN + 10, y + 3), "ALSO WEDNESDAY", font=arch(14, 900), fill=WHITE)
-    d.text((MARGIN + 168, y + 4), "— the rest of the day, one line each, numbered to the map's edge", font=inter(11, 400), fill=(196, 205, 230))
+    d.text((MARGIN + 168, y + 4), "— the rest of the day, one line each, color-coded by region", font=inter(11, 400), fill=(196, 205, 230))
     y += 24
     acolw = (CW - 24) // 3
     for i, (n, region, text) in enumerate(ALSO):
@@ -296,7 +311,10 @@ def build():
     d.rectangle([MARGIN, y, MARGIN + 6, y + 44], fill=RED)
     d.text((MARGIN + 14, y + 4), "DATE CHECK — NOT WEDNESDAY, NOT PRINTED AS ITS NEWS:", font=arch(13, 900), fill=RED)
     items = "  ·  ".join(f"{s} ({dd})" for s, dd in DATE_CHECK)
-    for j, ln in enumerate(wrap(d, items, inter(11, 500), CW - 28)[:2]):
+    dc_lines = wrap(d, items, inter(11, 500), CW - 28)
+    if len(dc_lines) > 2:
+        raise SystemExit(f"date check wraps to {len(dc_lines)} lines — trim DATE_CHECK in slate.py")
+    for j, ln in enumerate(dc_lines):
         d.text((MARGIN + 14, y + 19 + j * 13), ln, font=inter(11, 500), fill=(52, 56, 64))
     return img
 
