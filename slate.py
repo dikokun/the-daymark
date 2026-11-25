@@ -1,0 +1,113 @@
+# Slate for THE DAYMARK — Wednesday 25 November 2026.
+# Every fact below was verified on Reuters/AP/official pages in the
+# 2026-11-25 wire sweeps (rounds 1-3). Nothing unverified is printed.
+
+HEROES = [
+    dict(n=1, region="ASIA", field="SPACE", chip="CONFIRMED",
+         head="SHENZHOU-24 DOCKS AT TIANGONG WITH THE FIRST PAKISTANI IN ORBIT",
+         deck="Tang Hongbo, Wu Yi and Muhammad Zeeshan Ali lift off from Jiuquan at 08:18; docked 11:56 Beijing.",
+         banner="DOCKED 11:56 CST — CONFIRMED", scene="rocket"),
+    dict(n=2, region="AMERICAS", field="TRADE", chip="REPORTED",
+         head="TARIFFS ON 14 PARTNERS, CHINA +20% ON TOP",
+         deck="15% caps for EU, Japan, Korea, Taiwan; Mexico, Norway spared.",
+         banner="14 TARGETS · 16 PROBED", scene="tariffs"),
+    dict(n=3, region="EUROPE", field="WAR", chip="CONFIRMED",
+         head="RUSSIAN STRIKE BLACKS OUT FIVE REGIONS",
+         deck="DTEK halted, Poltava ablaze, Zaporizhzhia off-grid a 17th time in 2026.",
+         banner="5 REGIONS DARK · 1 KILLED", scene="blackout"),
+]
+
+MIDS = [
+    dict(n=4, region="MIDDLE EAST", field="ENERGY", chip="CLAIM",
+         head="IRGC NAVY SAYS TWO TANKERS STRUCK NAVAL MINES AND BURNED AT HORMUZ",
+         deck="JMIC has not confirmed mines; it logs unknown projectiles instead.", fig="2 TANKERS"),
+    dict(n=5, region="MIDDLE EAST", field="ENERGY", chip="OFFICIAL",
+         head="JMIC KEEPS HORMUZ THREAT AT SEVERE, MINES “NOT CONFIRMED”",
+         deck="Two fires from unknown projectiles logged; no mine strike confirmed.", fig="SEVERE"),
+    dict(n=6, region="MIDDLE EAST", field="DIPLOMACY", chip="REPORTED",
+         head="QATAR TABLES A 48-HOUR WINDOW TO REOPEN HORMUZ",
+         deck="Offer lands as the threat holds at SEVERE; no public acceptance yet.", fig="48H"),
+    dict(n=7, region="ASIA", field="MARKETS", chip="CONFIRMED",
+         head="ASIA SELLS OFF, KOSPI DOWN 5.3% IN ITS WORST INTRADAY FALL",
+         deck="Taipei −5.1%, Nikkei −2.9%, MSCI APAC −2.3% as the tariff plan circulates.", fig="-5.3%"),
+    dict(n=8, region="MIDDLE EAST", field="CONFLICT", chip="REPORTED",
+         head="ISRAELI STRIKE KILLS HAMAS OFFICIAL ABUELOUF AND THREE OF HIS FAMILY",
+         deck="Wife and two children among the dead in Beach camp, per Palestinian accounts.", fig="4 DEAD"),
+    dict(n=9, region="MIDDLE EAST", field="RED SEA", chip="REPORTED",
+         head="HOUTHIS RENEW THEIR THREAT AGAINST JEDDAH",
+         deck="Fresh Wednesday warning on the Saudi Red Sea city; no attack reported.", fig="JEDDAH"),
+    dict(n=10, region="MIDDLE EAST", field="RED SEA", chip="REPORTED",
+         head="COALITION HITS HODEIDAH SIX TIMES, THEN SAADA AND AMRAN",
+         deck="Six-plus strikes across three governorates as the Jeddah warning circulated.", fig="6+ STRIKES"),
+    dict(n=11, region="EUROPE", field="COST OF LIVING", chip="OFFICIAL",
+         head="UK ENERGY CAP JUMPS 26% TO £2,166 FOR SOME 20M HOUSEHOLDS",
+         deck="Ofgem's quarterly cap resets the typical bill before winter.", fig="£2,166"),
+    dict(n=12, region="AMERICAS", field="INFLATION", chip="OFFICIAL",
+         head="US CORE PCE RUNS AT 3.3% YEAR ON YEAR, ABOVE THE 3.2% CONSENSUS",
+         deck="Prices land hot as growth and jobs figures also beat forecasts.", fig="+3.3%"),
+    dict(n=13, region="OCEANIA", field="INFLATION", chip="OFFICIAL",
+         head="AUSTRALIAN CPI AT 4.9% AS ELECTRICITY CLIMBS 25.2%",
+         deck="Power alone rose a quarter year on year, the ABS reports.", fig="+4.9%"),
+    dict(n=14, region="EUROPE", field="DIPLOMACY", chip="REPORTED",
+         head="EU–WESTERN BALKANS SUMMIT OPENS WITH SERBIA ABSENT",
+         deck="Belgrade stays away; enlargement tops the agenda.", fig="SERBIA OUT"),
+    dict(n=15, region="AFRICA", field="CRIME", chip="OFFICIAL",
+         head="NIGERIA SEIZES 1.5 TONNES OF METH WORTH $227M, DETAINS FIVE MEXICANS",
+         deck="Five Mexican nationals arrested over the Wednesday haul.", fig="$227M"),
+]
+
+ALSO = [
+    (16, "EUROPE", "Puigdemont to return to Spain Dec 12, ending exile"),
+    (17, "EUROPE", "Kremlin rejects Johnson token-force call"),
+    (18, "MIDDLE EAST", "Jordan: death sentence in officer killing"),
+    (19, "MIDDLE EAST", "Iraq court backs federal troops on Kurdistan borders"),
+    (20, "AMERICAS", "Cartagena: hostages freed, 1 captor dead"),
+    (21, "OCEANIA", "Australia–Solomon Islands security pact signed"),
+    (22, "EUROPE", "Fairfield Review: 0/14 Met reforms on track, 389pp"),
+    (23, "ASIA", "Bangladesh garment wage set at 17,000 taka, +36%"),
+    (24, "ASIA", "Seoul strike off: 2,212 cuts shelved, 500 hires"),
+    (25, "ASIA", "Pongkor mine: 3 bodies out, 23 of 26 still trapped"),
+    (26, "ASIA", "India unveils $1.2bn equipment incentive plan"),
+    (27, "OCEANIA", "Flinders Island fire warning, 3,000–4,000 ha"),
+    (28, "AFRICA", "Ramaphosa wins Farmgate court ruling"),
+    (29, "GLOBAL", "OPEC+ review by year-end; meets Nov 29"),
+    (30, "EUROPE", "Bulgaria migrant boat: 35 aboard, first in months"),
+    (31, "ASIA", "China urges Dutch fairness amid Nexperia row"),
+    (32, "ASIA", "Huawei rejects on Wednesday — verdict was Tuesday"),
+    (33, "MIDDLE EAST", "Houthis claim Ras Tanura attack; 4 drones downed"),
+    (34, "AMERICAS", "US Q3 growth revised up to 4.3% from 3.4%"),
+    (35, "AMERICAS", "US jobless claims fall 13,000 to 189,000"),
+]
+
+REGION_COUNTS = "ASIA 8 · MIDDLE EAST 9 · EUROPE 7 · AMERICAS 5 · OCEANIA 3 · AFRICA 2 · GLOBAL 1 = 35 STORIES"
+
+TICKERS = [("KOSPI", "−5.3%"), ("TAIEX", "−5.1%"), ("NIKKEI", "−2.9%"),
+           ("MSCI APAC", "−2.3%"), ("S&P FUT", "−2.1%"), ("CHINA TARIFF", "+20%")]
+
+RAIL = [("+20%", "CHINA TARIFF, ON TOP OF ~25%"),
+        ("48h", "QATAR'S WINDOW TO REOPEN HORMUZ"),
+        ("17th", "ZAPORIZHZHIA OFF-GRID TIME IN 2026"),
+        ("23/26", "STILL TRAPPED AT PONGKOR MINE"),
+        ("£2,166", "UK ENERGY CAP, ~20M HOMES"),
+        ("189k", "US JOBLESS CLAIMS, −13K")]
+
+TIMELINE = [("00:18", "SHENZHOU-24 LIFTS OFF, JIUQUAN"),
+            ("03:56", "DOCKS AT TIANGONG"),
+            ("05:30", "TAIPEI CLOSES −5.1%"),
+            ("06:30", "KOSPI CLOSES −5.3%"),
+            ("09:00", "OFGEM SETS CAP £2,166"),
+            ("13:30", "US DATA: GDP 4.3% · PCE +3.3%")]
+
+DATE_CHECK = [
+    ("Riyadh PIF tower strike", "TUE"), ("Huang returns to Nvidia", "MON"),
+    ("COP31 ends, no deal", "SUN"), ("Senegal AFCON reinstated (CAS)", "TUE"),
+    ("Chen Jining probe", "TUE"), ("China spying death sentence", "MON 23"),
+    ("Cikande fire toll 26", "CONFIRMED TUE"), ("Myanmar landmine toll", "RELEASED TUE"),
+    ("Madrid 5–1 PSV (UCL)", "TUE EVENING CET"),
+]
+
+# pin positions (x, y) on the mini world map for stories 1-15
+PINS = {1: (0.79, 0.36), 2: (0.13, 0.34), 3: (0.56, 0.13), 4: (0.63, 0.35),
+        5: (0.65, 0.47), 6: (0.605, 0.53), 7: (0.815, 0.31), 8: (0.545, 0.40),
+        9: (0.565, 0.58), 10: (0.52, 0.49), 11: (0.44, 0.10), 12: (0.16, 0.30),
+        13: (0.87, 0.80), 14: (0.50, 0.23), 15: (0.46, 0.60)}
