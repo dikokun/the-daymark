@@ -25,7 +25,7 @@ MIDS = [
          head="JMIC KEEPS HORMUZ THREAT AT SEVERE, MINES “NOT CONFIRMED”",
          deck="Two fires from unknown projectiles; no mine confirmed.", fig="SEVERE"),
     dict(n=6, region="MIDDLE EAST", field="DIPLOMACY", chip="REPORTED",
-         head="QATAR TABLES A 48-HOUR WINDOW TO REOPEN HORMUZ",
+         head="TEHRAN, VIA QATAR, OFFERS A 48-HOUR HORMUZ REOPENING",
          deck="Offer lands as the threat holds at SEVERE; no public acceptance yet.", fig="48H"),
     dict(n=7, region="ASIA", field="MARKETS", chip="CONFIRMED",
          head="ASIA SELLS OFF, KOSPI DOWN 5.3% IN ITS WORST INTRADAY FALL",
@@ -86,7 +86,7 @@ TICKERS = [("KOSPI", "−5.3%"), ("TAIEX", "−5.1%"), ("NIKKEI", "−2.9%"),
            ("MSCI APAC", "−2.3%"), ("S&P FUT", "−2.1%"), ("CHINA TARIFF", "+20%")]
 
 RAIL = [("+20%", "CHINA TARIFF, ON TOP OF ~25%"),
-        ("48h", "QATAR WINDOW TO REOPEN HORMUZ"),
+        ("48h", "TEHRAN'S HORMUZ OFFER VIA QATAR"),
         ("17th", "ZAPORIZHZHIA OFF-GRID TIME IN 2026"),
         ("23/26", "STILL TRAPPED AT PONGKOR MINE"),
         ("£2,166", "UK ENERGY CAP · 20M HOMES"),
