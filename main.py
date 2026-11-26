@@ -267,10 +267,10 @@ def build():
     d.rectangle([MARGIN, y, W - MARGIN, y + 30], fill=RED)
     deck = "SHENZHOU-24 DOCKS AT TIANGONG  ·  TARIFFS ON 14 PARTNERS  ·  FIVE UKRAINIAN REGIONS DARK"
     d.text((MARGIN + 12, y + 6), deck, font=arch(16, 900), fill=WHITE)
-    y += 32
+    y += 30
     # ---- counts + HOW SURE legend
     d.text((MARGIN, y), REGION_COUNTS, font=arch(15, 900), fill=INK)
-    y += 19
+    y += 18
     lx = MARGIN
     d.text((lx, y + 2), "HOW SURE:", font=arch(13, 900), fill=INK); lx += tw(d, "HOW SURE:", arch(13, 900)) + 8
     for label, col, note in [("CONFIRMED", (30, 110, 60), "wire-verified"), ("OFFICIAL", (90, 60, 150), "statement"),
@@ -328,17 +328,17 @@ def build():
         cy = my + 18 + i * 14
         d.text((cx, cy), t, font=arch(11, 900), fill=GOLD)
         d.text((cx + 42, cy + 1), ev, font=inter(10, 600), fill=(226, 230, 238))
-    y += 160
+    y += 158
     # ---- mids: spot art + hairlines, one aligned figure column, chip per story
     d.text((MARGIN, y), "THE DAY IN FULL", font=arch(13, 900), fill=INK)
     d.line([MARGIN + 128, y + 7, W - MARGIN, y + 7], fill=INK, width=2)
     y += 16
     colw = (CW - 12) // 2
-    rowh = 39
+    rowh = 41
     for i, m in enumerate(MIDS):
         cx = MARGIN + (i % 2) * (colw + 12)
         cy = y + (i // 2) * rowh
-        d.rectangle([cx, cy + 1, cx + 4, cy + 32], fill=REGION_TICK[m["region"]])
+        d.rectangle([cx, cy + 1, cx + 4, cy + 34], fill=REGION_TICK[m["region"]])
         d.text((cx + 10, cy), f"{m['n']:02d}", font=arch(16, 900), fill=COBALT)
         # spot illustration, contain-fit into a 58x33 plate
         spot = Image.open(os.path.join(BASE, f"art/spot-{m['n']:02d}.webp")).convert("RGB")
@@ -349,14 +349,14 @@ def build():
         hx = cx + 110
         figw = tw(d, m["fig"], serifb(21))
         right = cx + colw
-        d.text((right - figw, cy - 1), m["fig"], font=serifb(21), fill=REGION_TICK[m["region"]])
+        d.text((right - figw, cy - 2), m["fig"], font=serifb(21), fill=REGION_TICK[m["region"]])
         # certainty chip under the figure, right-aligned to the same edge
         cf = arch(9, 800)
         chw = tw(d, m["chip"], cf) + 12
-        d.rectangle([right - chw, cy + 20, right, cy + 33], fill=CHIP_COL.get(m["chip"], GREY))
-        d.rectangle([right - chw, cy + 20, right - chw + 3, cy + 33], fill=INK)
-        d.text((right - chw + 8, cy + 22), m["chip"], font=cf, fill=WHITE)
-        head_lines = wrap(d, m["head"], arch(14, 800), right - hx - figw - 12)
+        d.rectangle([right - chw, cy + 23, right, cy + 36], fill=CHIP_COL.get(m["chip"], GREY))
+        d.rectangle([right - chw, cy + 23, right - chw + 3, cy + 36], fill=INK)
+        d.text((right - chw + 8, cy + 25), m["chip"], font=cf, fill=WHITE)
+        head_lines = wrap(d, m["head"], arch(14, 800), right - hx - figw - 18)
         if len(head_lines) > 2:
             raise SystemExit(f"mid {m['n']}: headline wraps to {len(head_lines)} lines — shorten it in slate.py")
         if len(head_lines) == 1:
@@ -378,14 +378,14 @@ def build():
     acolw = (CW - 24) // 3
     for i, (n, region, code, text) in enumerate(ALSO):
         cx = MARGIN + (i % 3) * (acolw + 12)
-        cy = y + (i // 3) * 19
+        cy = y + (i // 3) * 18
         flag(img, cx, cy, code)
         d.text((cx + 31, cy + 2), f"{n:02d}", font=arch(13, 900), fill=COBALT)
         lines = wrap(d, text, inter(10, 500), acolw - 64)
         if len(lines) > 1:
             raise SystemExit(f"also {n}: wraps to {len(lines)} lines — shorten it in slate.py")
         d.text((cx + 62, cy + 3), lines[0], font=inter(10, 500), fill=(40, 44, 52))
-    y += 7 * 19 + 4
+    y += 7 * 18 + 4
     # ---- DATE CHECK band with a red rail
     d.rectangle([MARGIN, y, W - MARGIN, y + 44], fill=(238, 233, 220), outline=INK, width=1)
     d.rectangle([MARGIN, y, MARGIN + 6, y + 44], fill=RED)

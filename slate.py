@@ -37,7 +37,7 @@ MIDS = [
          head="HOUTHIS RENEW THEIR THREAT AGAINST JEDDAH",
          deck="Fresh Wednesday warning on the Saudi Red Sea city; no attack reported.", fig="JEDDAH"),
     dict(n=10, region="MIDDLE EAST", field="RED SEA", chip="REPORTED",
-         head="COALITION HITS HODEIDAH SIX TIMES, THEN SAADA AND AMRAN",
+         head="COALITION HITS HODEIDAH, THEN SAADA AND AMRAN",
          deck="Six-plus strikes across three governorates as the Jeddah warning circulated.", fig="6+ STRIKES"),
     dict(n=11, region="EUROPE", field="COST OF LIVING", chip="OFFICIAL",
          head="UK ENERGY CAP JUMPS 26% TO £2,166 FOR SOME 20M HOUSEHOLDS",
