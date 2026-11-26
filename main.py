@@ -57,7 +57,8 @@ _cache = {}
 def F(name, size):
     key = (name, size)
     if key not in _cache:
-        _cache[key] = ImageFont.truetype(os.path.join(FD, name), size)
+        _cache[key] = ImageFont.truetype(os.path.join(FD, name), size,
+                                         layout_engine=ImageFont.Layout.BASIC)
     return _cache[key]
 
 def serif(size): return F("NotoSerifDisplay-Black.ttf", size)

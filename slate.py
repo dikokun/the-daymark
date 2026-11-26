@@ -60,7 +60,7 @@ ALSO = [
     (16, "EUROPE", "ES", "Puigdemont to return to Spain Dec 12, ending exile"),
     (17, "EUROPE", "RU", "Kremlin rejects Johnson token-force call"),
     (18, "MIDDLE EAST", "JO", "Jordan: death sentence in officer killing"),
-    (19, "MIDDLE EAST", "IQ", "Iraq court backs federal troops on Kurdistan borders"),
+    (19, "MIDDLE EAST", "IQ", "Iraq court backs federal troops on Kurdistan border"),
     (20, "AMERICAS", "CO", "Cartagena: hostages freed, 1 captor dead"),
     (21, "OCEANIA", "SB", "Australia–Solomon Islands security pact signed"),
     (22, "EUROPE", "GB", "Fairfield Review: 0/14 Met reforms on track, 389pp"),
