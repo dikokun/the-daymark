@@ -9,6 +9,28 @@ full-bleed with scrim text; stats rail + map + timeline merge into
 ONE black telemetry band; the mid list drops its boxes — hairline
 separators and one right-aligned figure column carry the rhythm."""
 import os
+import sys
+import tempfile
+import zipfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def _load_pillow():
+    vdir = os.path.join(HERE, "vendor")
+    for name in sorted(os.listdir(vdir)):
+        if name.endswith(".whl"):
+            dest = os.path.join(tempfile.mkdtemp(prefix="pil-"), "x")
+            with zipfile.ZipFile(os.path.join(vdir, name)) as zf:
+                zf.extractall(dest)
+            sys.path.insert(0, dest)
+            return
+    raise RuntimeError("vendored Pillow wheel not found")
+
+
+_load_pillow()
+sys.path.insert(0, HERE)
+
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
 from slate import HEROES, MIDS, ALSO, REGION_COUNTS, TICKERS, RAIL, TIMELINE, DATE_CHECK, PINS
 
